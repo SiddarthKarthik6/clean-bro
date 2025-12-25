@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Room Cleaning Service - Professional Room-by-Room Cleaning</title>
+    <meta name="description" content="Professional room-by-room cleaning service in Chennai. Pay only for what you need.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        [v-cloak] { display: none; }
+        .step-transition-enter { opacity: 0; transform: translateX(20px); }
+        .step-transition-enter-active { transition: all 0.3s ease-out; }
+    </style>
+</head>
+<body class="antialiased bg-white text-gray-900">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight">
+                        Chennai<span class="text-blue-600">Clean</span>
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                    <a href="#services" class="hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#how-it-works" class="hover:text-blue-600 transition-colors">How it Works</a>
+                    <a href="#pricing" class="hover:text-blue-600 transition-colors">Pricing</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-2 text-sm text-gray-500 mr-4">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <button onclick="scrollToBooking()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2 text-sm font-medium transition-colors">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-blue-50/50 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-blue-700"></i>
+                            Chennai's #1 Room-by-Room Cleaning Service
+                        </span>
+                        <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 tracking-tight mb-6">
+                            Clean Your Rooms, <br />
+                            <span class="text-blue-600">One at a Time</span>
+                        </h1>
+                        <p class="max-w-2xl mx-auto text-xl text-gray-600 mb-10 leading-relaxed">
+                            Don't pay for the whole house if you only need a room cleaned. 
+                            Professional, granular cleaning services tailored for Chennai homes.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                            <button onclick="scrollToBooking()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white text-lg h-14 px-10 rounded-2xl shadow-xl shadow-blue-200 font-bold transition-all">
+                                Book Your First Room
+                            </button>
+                            <button onclick="document.getElementById('services').scrollIntoView({ behavior: 'smooth' })" class="w-full sm:w-auto h-14 px-10 rounded-2xl border-2 border-gray-200 font-bold hover:bg-gray-50 transition-all">
+                                View Pricing
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                        <div class="flex items-start gap-4 p-6 rounded-2xl bg-white border border-gray-100 shadow-sm text-left">
+                            <div class="shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 text-green-500"></i></div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Pay per Room</h3>
+                                <p class="text-sm text-gray-500">No full-house commitment</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-6 rounded-2xl bg-white border border-gray-100 shadow-sm text-left">
+                            <div class="shrink-0"><i data-lucide="shield-check" class="w-6 h-6 text-blue-500"></i></div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Verified Pros</h3>
+                                <p class="text-sm text-gray-500">Background checked cleaners</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-6 rounded-2xl bg-white border border-gray-100 shadow-sm text-left">
+                            <div class="shrink-0"><i data-lucide="star" class="w-6 h-6 text-yellow-500"></i></div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Premium Quality</h3>
+                                <p class="text-sm text-gray-500">100% Satisfaction guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chennai Specials Section -->
+        <section class="py-20 bg-blue-600 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-widest">Chennai Specials</h2>
+                    <p class="text-blue-100 max-w-2xl mx-auto">
+                        Climate-adaptive cleaning solutions for your home.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Monsoon Care -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl group hover:bg-white/20 transition-all cursor-default text-white">
+                        <i data-lucide="cloud-rain" class="w-10 h-10 text-blue-300 mb-6"></i>
+                        <h3 class="text-xl font-bold mb-4">Monsoon Care</h3>
+                        <ul class="text-blue-50 space-y-3 text-sm">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-300"></div> Mold removal & prevention</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-300"></div> Balcony water drainage clearing</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-300"></div> Anti-fungal treatment</li>
+                        </ul>
+                    </div>
+
+                    <!-- Summer Beat -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl group hover:bg-white/20 transition-all cursor-default text-white">
+                        <i data-lucide="sun" class="w-10 h-10 text-yellow-400 mb-6"></i>
+                        <h3 class="text-xl font-bold mb-4">Summer Beat</h3>
+                        <ul class="text-blue-50 space-y-3 text-sm">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div> AC deep clean & filter wash</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div> Intensive fan blade cleaning</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div> Heat-reflective terrace wash</li>
+                        </ul>
+                    </div>
+
+                    <!-- Festival Prep -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl group hover:bg-white/20 transition-all cursor-default text-white">
+                        <i data-lucide="zap" class="w-10 h-10 text-orange-400 mb-6"></i>
+                        <h3 class="text-xl font-bold mb-4">Festival Prep</h3>
+                        <ul class="text-blue-50 space-y-3 text-sm">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div> Diwali & Pongal deep clean</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div> Pooja room sanctification</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div> Same-day urgent service</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Granular Room Services</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto">
+                        Choose exactly what you need. No more, no less.
+                    </p>
+                </div>
+
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Flow Section -->
+        <section id="booking-section" class="py-20 bg-gray-50 min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Progress Stepper -->
+                <div class="mb-12">
+                    <div id="stepper" class="flex items-center justify-between max-w-2xl mx-auto">
+                        <!-- Stepper dots loaded via JS -->
+                    </div>
+                    <div class="relative h-1 bg-gray-200 max-w-2xl mx-auto mt-[-16px] -z-10 rounded-full">
+                        <div id="progress-bar" class="absolute top-0 left-0 h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Booking Steps Container -->
+                <div id="booking-container" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 md:p-12">
+                    <!-- Steps content loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 bg-gray-950 text-white overflow-hidden relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-bold mb-4 tracking-tight">Chennai's Trusted Choice</h2>
+                    <div class="flex items-center justify-center gap-2 text-yellow-500 mb-4">
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <span class="text-white font-bold ml-2">4.9/5 Average Rating</span>
+                    </div>
+                </div>
+
+                <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Hardcoded for now, could be dynamic -->
+                    <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 relative">
+                        <span class="absolute top-8 right-8 text-6xl text-white/5 font-serif">"</span>
+                        <p class="text-gray-300 italic mb-10 leading-relaxed relative z-10">"Finally a service where I can just book a kitchen clean! The deep cleaning for my modular kitchen was exceptional. They even cleaned behind the fridge."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-xl">P</div>
+                                <div>
+                                    <p class="font-bold">Priya Sundar</p>
+                                    <p class="text-xs text-gray-500 flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="w-3 h-3"></i> Adyar
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 relative">
+                        <span class="absolute top-8 right-8 text-6xl text-white/5 font-serif">"</span>
+                        <p class="text-gray-300 italic mb-10 leading-relaxed relative z-10">"The bathroom deep cleaning removed hard water stains I thought were permanent. Very professional staff and punctual arrival."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-xl">R</div>
+                                <div>
+                                    <p class="font-bold">Rajesh Kannan</p>
+                                    <p class="text-xs text-gray-500 flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="w-3 h-3"></i> Anna Nagar
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 relative">
+                        <span class="absolute top-8 right-8 text-6xl text-white/5 font-serif">"</span>
+                        <p class="text-gray-300 italic mb-10 leading-relaxed relative z-10">"I use their monthly bedroom cleaning subscription. It's so convenient and affordable for a working professional like me."</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-xl">M</div>
+                                <div>
+                                    <p class="font-bold">Meera Venkatesh</p>
+                                    <p class="text-xs text-gray-500 flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="w-3 h-3"></i> OMR
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-20 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-gray-900 tracking-tighter">ChennaiClean</span>
+                    </div>
+                    <p class="text-gray-500 mb-8 max-w-sm">
+                        Chennai's first and only room-by-room specialized cleaning service. 
+                        Pay only for the space you use. Professional, reliable, and localized.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-blue-600">Home</a></li>
+                        <li><a href="#services" class="hover:text-blue-600">Services</a></li>
+                        <li><a href="#booking-section" class="hover:text-blue-600">Book Now</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-6">Support</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-blue-600">Help Center</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Terms of Use</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Locality Coverage</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-400 italic">"Semma Clean-ah Irukku!" - A happy customer from T.Nagar</p>
+                <p class="text-sm text-gray-400">© 2024 ChennaiClean Services. Built for Namma Chennai.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Room Detail Modal -->
+    <div id="room-modal" class="fixed inset-0 z-[100] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" aria-hidden="true" onclick="closeModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div id="modal-content" class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <!-- Modal content loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
